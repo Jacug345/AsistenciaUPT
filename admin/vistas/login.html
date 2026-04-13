@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Universidad Politécnica Territorial Ludovico Silva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="../public/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="../public/css/font-awesome.min.css">
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #767388, #505364);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      display: flex;
+      width: 80%;
+      max-width: 900px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .login-left {
+      flex: 1;
+      background: rgba(17, 7, 109, 0.911);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .login-left img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    .login-left h1 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .login-right {
+      flex: 1;
+      padding: 40px;
+    }
+
+    .login-right h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #333333;
+    }
+
+    .form-group input {
+      height: 45px;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: #b40808;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 20px;
+    }
+
+    .btn-primary:hover {
+      background: #f31c2e;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <!-- Sección Izquierda -->
+    <div class="login-left">
+      <img src="../public/img/logo.png" alt="Logo">
+      <h1>U.P.T. Ludovico Silva</h1>
+      <p>Control de acceso al sistema</p>
+    </div>
+
+    <!-- Sección Derecha (Formularios) -->
+    <div class="login-right">
+      <!-- Formulario de Inicio de Sesión -->
+      <div id="loginForm">
+        <h2>Iniciar Sesión</h2>
+        <form method="post" id="frmAcceso">
+          <div class="form-group">
+            <label for="logina">Correo</label>
+            <input type="email" id="logina" name="logina" class="form-control" placeholder="Ingresa tu correo">
+          </div>
+          <div class="form-group">
+            <label for="clavea">Contraseña</label>
+            <input type="password" id="clavea" name="clavea" class="form-control" placeholder="Ingresa tu contraseña">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+
+          <!-- Enlace para cambiar a recuperación de contraseña -->
+          <p class="mt-2 text-center">
+            <a href="#" id="showRecoveryForm">¿Has olvidado la contraseña?</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Formulario de Recuperación de Contraseña (Oculto por defecto) -->
+     <!-- Formulario de Recuperación de Contraseña (Oculto por defecto) -->
+<!-- Formulario de Recuperación de Contraseña (Oculto por defecto) -->
+<div id="recoveryForm" style="display: none;">
+  <h2>Recuperar Contraseña</h2>
+  <form id="frmRecuperar">
+    <div class="form-group">
+      <label for="email">Ingrese su correo:</label>
+      <input type="email" class="form-control" id="email" name="email" placeholder="Ingresa tu correo" required>
+    </div>
+
+    <!-- Nueva Sección: Pregunta de Seguridad -->
+    <div id="securityQuestionSection" style="display: none;">
+      <div class="form-group">
+        <label for="preguntaSeguridad">Pregunta de Seguridad:</label>
+        <input type="text" class="form-control" id="preguntaSeguridad" readonly>
+      </div>
+      <div class="form-group">
+        <label for="respuestaSeguridad">Respuesta:</label>
+        <input type="text" class="form-control" id="respuestaSeguridad" name="respuestaSeguridad" placeholder="Ingrese su respuesta" required>
+      </div>
+      <button type="submit" class="btn btn-success btn-block">Validar Respuesta</button>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block" id="btnVerificarCorreo">Verificar Correo</button>
+
+
+
+
+    
+    <!-- Enlace para volver al login -->
+    <p class="mt-2 text-center">
+      <a href="#" id="showLoginForm">Volver al inicio de sesión</a>
+    </p>
+  </form>
+
+
+
+
+
+  
+</div>
+<div id="newPasswordForm" class="login-box" style="display: none;">
+  <h3 class="login-title">Restablecer Contraseña</h3>
+  <form id="frmNuevaContrasena">
+      <div class="input-group">
+          <label for="nuevaContrasena"><i class="fa fa-lock"></i> Nueva Contraseña:</label>
+          <input type="password" id="nuevaContrasena" class="login-input" placeholder="Ingrese su nueva contraseña" required>
+      </div>
+
+      <div class="input-group">
+          <label for="confirmarContrasena"><i class="fa fa-lock"></i> Confirmar Contraseña:</label>
+          <input type="password" id="confirmarContrasena" class="login-input" placeholder="Confirme su nueva contraseña" required>
+      </div>
+
+      <button type="submit" class="login-button">Guardar nueva contraseña</button>
+      <button type="button" id="showLoginForm" class="back-button">Volver al inicio</button>
+  </form>
+</div>
+
+
+  <!-- Scripts -->
+  <script src="../public/js/jquery-3.1.1.min.js"></script>
+  <script src="../public/js/sweetalert2@11.js"></script>
+  <script src="../public/js/jquery-3.1.1.min.js"></script>
+  <script src="../public/js/bootstrap.min.js"></script>
+  <script src="scripts/login.js"></script>
+
+  <script>
+    // Alternar entre formularios
+    document.getElementById("showRecoveryForm").addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("recoveryForm").style.display = "block";
+    });
+
+    document.getElementById("showLoginForm").addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("recoveryForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+    });
+  </script>
+</body>
+<style>
+  .login-box {
+    width: 350px;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.login-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.login-input:focus {
+    border-color: #007bff;
+}
+
+.login-button, .back-button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-button {
+    background: #007bff;
+    color: white;
+}
+
+.login-button:hover {
+    background: #0056b3;
+}
+
+.back-button {
+    background: #ccc;
+    color: black;
+}
+
+.back-button:hover {
+    background: #999;
+}
+
+</style>
+</html>
